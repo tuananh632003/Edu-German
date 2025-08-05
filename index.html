@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới Thiệu Về Dạy Học - Trang Chủ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Chatbot styles */
+        #chatbot-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            cursor: pointer;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            transition: background 0.2s;
+        }
+        #chatbot-toggle:hover {
+            background: #0056b3;
+        }
+        #chatbot-container {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            max-width: 90vw;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+            z-index: 1002;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        #chatbot-header {
+            background: #007bff;
+            color: #fff;
+            padding: 14px 16px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        #chatbot-header .close {
+            cursor: pointer;
+            font-size: 20px;
+        }
+        #chatbot-messages {
+            padding: 16px;
+            height: 260px;
+            overflow-y: auto;
+            background: #f7f7f7;
+            font-size: 15px;
+        }
+        .chatbot-message {
+            margin-bottom: 12px;
+            display: flex;
+        }
+        .chatbot-message.user {
+            justify-content: flex-end;
+        }
+        .chatbot-message.bot {
+            justify-content: flex-start;
+        }
+        .chatbot-bubble {
+            max-width: 75%;
+            padding: 10px 14px;
+            border-radius: 18px;
+            background: #e9ecef;
+            color: #222;
+            margin-left: 6px;
+            margin-right: 6px;
+            word-break: break-word;
+        }
+        .chatbot-message.user .chatbot-bubble {
+            background: #007bff;
+            color: #fff;
+        }
+        #chatbot-input-area {
+            display: flex;
+            border-top: 1px solid #eee;
+            background: #fff;
+        }
+        #chatbot-input {
+            flex: 1;
+            border: none;
+            padding: 12px;
+            font-size: 15px;
+            outline: none;
+            background: transparent;
+        }
+        #chatbot-send {
+            background: none;
+            border: none;
+            color: #007bff;
+            font-size: 20px;
+            padding: 0 16px;
+            cursor: pointer;
+        }
+        /* Gợi ý câu hỏi styles */
+        #chatbot-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px 16px 0 16px;
+            background: #f7f7f7;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+        .chatbot-suggestion-btn {
+            background: #e3f0ff;
+            color: #007bff;
+            border: none;
+            border-radius: 16px;
+            padding: 6px 14px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        .chatbot-suggestion-btn:hover {
+            background: #007bff;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduGuide</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Trang chủ</a></li>
+                <li><a href="#about" class="nav-link">Giới thiệu</a></li>
+                <li><a href="#methods" class="nav-link">Phương pháp</a></li>
+                <li><a href="#gallery" class="nav-link">Thư viện</a></li>
+                <li><a href="#contact" class="nav-link">Liên hệ</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Khám Phá Nghệ Thuật Dạy Học</h1>
+            <p class="hero-subtitle">Truyền cảm hứng, Khơi dậy đam mê, Xây dựng tương lai</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('about')">
+                    <i class="fas fa-play"></i> Tìm hiểu ngay
+                </button>
+                <button class="btn btn-secondary" onclick="openVideoModal()">
+                    <i class="fas fa-video"></i> Xem video
+                </button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="floating-card">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h3>Giáo viên tận tâm</h3>
+            </div>
+            <div class="floating-card">
+                <i class="fas fa-lightbulb"></i>
+                <h3>Phương pháp sáng tạo</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Dạy Học Là Gì?</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Dạy học là quá trình truyền đạt kiến thức, kỹ năng và giá trị từ người dạy đến người học. Đây không chỉ là việc truyền thụ kiến thức mà còn là nghệ thuật khơi dậy niềm đam mê học tập.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-brain"></i>
+                            <h4>Phát triển tư duy</h4>
+                            <p>Giúp học sinh phát triển khả năng tư duy logic và sáng tạo</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-users"></i>
+                            <h4>Xây dựng nhân cách</h4>
+                            <p>Định hướng giá trị sống và đạo đức cho thế hệ trẻ</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-rocket"></i>
+                            <h4>Chuẩn bị tương lai</h4>
+                            <p>Trang bị hành trang cần thiết cho cuộc sống</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Dạy học">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methods Section -->
+    <section id="methods" class="methods">
+        <div class="container">
+            <h2 class="section-title">Phương Pháp Dạy Học Hiện Đại</h2>
+            <div class="methods-grid">
+                <div class="method-card" data-method="active">
+                    <div class="method-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Dạy học tích cực</h3>
+                    <p>Học sinh chủ động tham gia vào quá trình học tập, thay vì chỉ nghe giảng thụ động.</p>
+                    <button class="btn btn-outline" onclick="showMethodDetails('active')">Tìm hiểu thêm</button>
+                </div>
+                <div class="method-card" data-method="project">
+                    <div class="method-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3>Học qua dự án</h3>
+                    <p>Học sinh học thông qua việc thực hiện các dự án thực tế, giải quyết vấn đề cụ thể.</p>
+                    <button class="btn btn-outline" onclick="showMethodDetails('project')">Tìm hiểu thêm</button>
+                </div>
+                <div class="method-card" data-method="online">
+                    <div class="method-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>Học trực tuyến</h3>
+                    <p>Sử dụng công nghệ để tạo môi trường học tập linh hoạt và tiện lợi.</p>
+                    <button class="btn btn-outline" onclick="showMethodDetails('online')">Tìm hiểu thêm</button>
+                </div>
+                <div class="method-card" data-method="collaborative">
+                    <div class="method-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Học hợp tác</h3>
+                    <p>Học sinh làm việc nhóm để chia sẻ kiến thức và phát triển kỹ năng xã hội.</p>
+                    <button class="btn btn-outline" onclick="showMethodDetails('collaborative')">Tìm hiểu thêm</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Thư Viện Hình Ảnh</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openImageModal(this)">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Lớp học">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openImageModal(this)">
+                    <img src="https://sununi.edu.vn/wp-content/uploads/2021/12/14-du-hoc-hoc-bong.jpg" alt="Học sinh">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openImageModal(this)">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Thí nghiệm">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openImageModal(this)">
+                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Làm việc nhóm">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openImageModal(this)">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Công nghệ">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openImageModal(this)">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Thảo luận">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Liên Hệ Với Chúng Tôi</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@eduguide.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Điện thoại</h4>
+                            <p>+84 123 456 789</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Địa chỉ</h4>
+                            <p>123 Đường ABC, Quận 1, TP.HCM</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Họ và tên" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" placeholder="Nội dung tin nhắn" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Gửi tin nhắn
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EduGuide</h3>
+                    <p>Chúng tôi cam kết mang đến những phương pháp dạy học hiện đại và hiệu quả nhất.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Liên kết nhanh</h4>
+                    <ul>
+                        <li><a href="#home">Trang chủ</a></li>
+                        <li><a href="#about">Giới thiệu</a></li>
+                        <li><a href="#methods">Phương pháp</a></li>
+                        <li><a href="#gallery">Thư viện</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Dịch vụ</h4>
+                    <ul>
+                        <li><a href="#">Tư vấn giáo dục</a></li>
+                        <li><a href="#">Đào tạo giáo viên</a></li>
+                        <li><a href="#">Phát triển chương trình</a></li>
+                        <li><a href="#">Công nghệ giáo dục</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EduGuide. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeVideoModal()">&times;</span>
+            <div class="video-container">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeImageModal()">&times;</span>
+            <img id="modalImage" src="" alt="Modal Image">
+        </div>
+    </div>
+
+    <!-- Method Details Modal -->
+    <div id="methodModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeMethodModal()">&times;</span>
+            <div id="methodContent"></div>
+        </div>
+    </div>
+
+    <!-- Chatbot Button -->
+    <button id="chatbot-toggle" title="Tư vấn cùng chatbot">
+        <i class="fas fa-comments"></i>
+    </button>
+    <!-- Chatbot Container -->
+    <div id="chatbot-container">
+        <div id="chatbot-header">
+            <span><i class="fas fa-robot"></i> Chatbot Tư Vấn</span>
+            <span class="close" id="chatbot-close">&times;</span>
+        </div>
+        <div id="chatbot-messages">
+            <div class="chatbot-message bot">
+                <div class="chatbot-bubble">
+                    Xin chào! Tôi là chatbot tư vấn của EduGuide.<br>
+                    Bạn cần hỗ trợ gì về dạy học, phương pháp hay thông tin nào?
+                </div>
+            </div>
+        </div>
+        <!-- Gợi ý câu hỏi cho khách bấm vào -->
+        <div id="chatbot-suggestions">
+            <button class="chatbot-suggestion-btn">Các phương pháp dạy học hiện đại là gì?</button>
+            <button class="chatbot-suggestion-btn">Làm sao để liên hệ với EduGuide?</button>
+            <button class="chatbot-suggestion-btn">Giới thiệu về EduGuide</button>
+            <button class="chatbot-suggestion-btn">Tư vấn cho học sinh</button>
+            <button class="chatbot-suggestion-btn">Tư vấn cho giáo viên</button>
+        </div>
+        <div id="chatbot-input-area">
+            <input type="text" id="chatbot-input" placeholder="Nhập câu hỏi của bạn..." autocomplete="off" />
+            <button id="chatbot-send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Chatbot toggle logic
+        const chatbotToggle = document.getElementById('chatbot-toggle');
+        const chatbotContainer = document.getElementById('chatbot-container');
+        const chatbotClose = document.getElementById('chatbot-close');
+        const chatbotInput = document.getElementById('chatbot-input');
+        const chatbotSend = document.getElementById('chatbot-send');
+        const chatbotMessages = document.getElementById('chatbot-messages');
+        const chatbotSuggestions = document.getElementById('chatbot-suggestions');
+
+        function openChatbot() {
+            chatbotContainer.style.display = 'flex';
+            chatbotInput.focus();
+        }
+        function closeChatbot() {
+            chatbotContainer.style.display = 'none';
+        }
+        chatbotToggle.addEventListener('click', openChatbot);
+        chatbotClose.addEventListener('click', closeChatbot);
+
+        // Simple chatbot logic (static answers for demo)
+        function addMessage(text, sender = 'user') {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'chatbot-message ' + sender;
+            const bubble = document.createElement('div');
+            bubble.className = 'chatbot-bubble';
+            bubble.innerHTML = text;
+            msgDiv.appendChild(bubble);
+            chatbotMessages.appendChild(msgDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        function botReply(userText) {
+            let reply = '';
+            const text = userText.toLowerCase();
+            if (text.includes('phương pháp')) {
+                reply = 'Chúng tôi có các phương pháp dạy học hiện đại như: dạy học tích cực, học qua dự án, học trực tuyến và học hợp tác. Bạn muốn tìm hiểu phương pháp nào?';
+            } else if (text.includes('liên hệ') || text.includes('contact')) {
+                reply = 'Bạn có thể liên hệ với chúng tôi qua email: info@eduguide.com hoặc số điện thoại: +84 123 456 789.';
+            } else if (text.includes('giới thiệu') || text.includes('eduguide')) {
+                reply = 'EduGuide là nền tảng cung cấp thông tin và tư vấn về các phương pháp dạy học hiện đại, hỗ trợ giáo viên và học sinh phát triển toàn diện.';
+            } else if (text.includes('chào') || text.includes('hello') || text.includes('hi') || text.includes('xin chào')) {
+                reply = 'Chào bạn! Tôi có thể giúp gì cho bạn hôm nay?';
+            } else if (text.includes('học sinh') || text.includes('tư vấn cho học sinh')) {
+                reply = 'Bạn muốn tìm hiểu thông tin dành cho học sinh? Hãy nói rõ hơn về chủ đề bạn quan tâm nhé!';
+            } else if (text.includes('giáo viên') || text.includes('tư vấn cho giáo viên')) {
+                reply = 'Bạn muốn tìm hiểu thông tin dành cho giáo viên? Hãy nói rõ hơn về chủ đề bạn quan tâm nhé!';
+            } else if (text.trim() === '') {
+                reply = 'Bạn vui lòng nhập nội dung cần tư vấn.';
+            } else {
+                reply = 'Cảm ơn bạn đã đặt câu hỏi. Hiện tại tôi chỉ hỗ trợ các thông tin về dạy học, phương pháp, liên hệ và giới thiệu. Bạn cần tư vấn gì thêm?';
+            }
+            setTimeout(() => addMessage(reply, 'bot'), 600);
+        }
+
+        function handleChatbotSend() {
+            const userText = chatbotInput.value.trim();
+            if (userText === '') return;
+            addMessage(userText, 'user');
+            chatbotInput.value = '';
+            botReply(userText);
+        }
+
+        chatbotSend.addEventListener('click', handleChatbotSend);
+        chatbotInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                handleChatbotSend();
+            }
+        });
+
+        // Gợi ý câu hỏi: khi bấm vào sẽ tự động gửi vào input và gửi đi
+        if (chatbotSuggestions) {
+            chatbotSuggestions.addEventListener('click', function(e) {
+                if (e.target.classList.contains('chatbot-suggestion-btn')) {
+                    const suggestion = e.target.textContent;
+                    chatbotInput.value = suggestion;
+                    handleChatbotSend();
+                }
+            });
+        }
+
+        // Optional: Close chatbot when clicking outside
+        document.addEventListener('click', function(e) {
+            if (
+                chatbotContainer.style.display === 'flex' &&
+                !chatbotContainer.contains(e.target) &&
+                e.target !== chatbotToggle
+            ) {
+                closeChatbot();
+            }
+        });
+    </script>
+</body>
+</html> 
